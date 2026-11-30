@@ -38,6 +38,8 @@ See [Document_List.csv](Data/Document_List.csv) for document titles, dates and o
 |---|---|
 | `Data/China/`, `Data/US/`, `Data/Canada/`, `Data/EU/`, `Data/UNGA/`, `Data/unesco/` | Original analytical project files for each governance actor |
 | [Data after theme renamed](Data/Data%20after%20theme%20renamed/) | Topic classification project files after topic labels were renamed |
+| [Final UNGA project](Data/UNGA/un%28new_renamed%29.wcyengtopic) | 15 topics, 175 modelled paragraphs and 185 paragraph sentiment records |
+| [Sentiment replication](replication/README.md) | Offline Python script for the 114 topics, Table 5 categories, Figure 2 panels and Table 6 checks |
 | [Common_Topics_ZH.xlsx](Data/Comparative/Common_Topics/Common_Topics_ZH.xlsx) | Original cross-actor common-topic comparison workbook |
 | [Document_List.csv](Data/Document_List.csv) | Inventory of 12 sampled normative documents |
 | [Common_Topics_Bilingual.csv](Data/Comparative/Common_Topics/Common_Topics_Bilingual.csv) | English reading key for the common-topic comparison workbook, with source cell references |
@@ -58,7 +60,15 @@ The analytical files retain the native project formats of Weiciyun (微词云), 
 | `.xlsx` | Original tabular research data |
 | `.csv` | Supplementary UTF-8 tables |
 
-The project files can be downloaded and imported into Weiciyun for inspection of the analytical materials. **A paid Weiciyun membership is required to import the native project files.** The CSV files are accessible independently of Weiciyun.
+**Reproduce the sentiment results offline with Python 3.8+ and the public data.** Download and extract the repository (*Code → Download ZIP*). Run the following command in the extracted folder.
+
+```sh
+python3 replication/reproduce_sentiment.py
+```
+
+On Windows, run `py -3 replication/reproduce_sentiment.py`. The default command uses the Python standard library and writes five CSVs to `results/`. It recalculates all 114 weighted topic scores, checks them against both public exports, groups topics using Table 5 and checks the archived project data. Use `--topics-only` for CSV inputs alone, or `--plot` with Matplotlib installed to draw the nine Figure 2 panels from the public values. No account, membership or network connection is needed to run the calculations. The membership requirement applies to importing projects into the Weiciyun platform.
+
+The paragraph check matches all four Table 6 statistics for the EU, US, Canada, UNGA and UNESCO at the manuscript's precision. China's paragraph-level manual scores are unavailable. For UNGA, the script reads the final 15-topic project linked above. The 18-topic files remain available as earlier versions. The replication guide gives the formulas, filenames and Figure 2 differences. [Replication guide](replication/README.md)
 
 ### Language and translation
 
@@ -118,6 +128,8 @@ Questions about the research data may be submitted through [GitHub Issues](https
 |---|---|
 | `Data/China/`、`Data/US/`、`Data/Canada/`、`Data/EU/`、`Data/UNGA/`、`Data/unesco/` | 各治理行为体的原始分析项目文件 |
 | [Data after theme renamed](Data/Data%20after%20theme%20renamed/) | 完成主题重命名后的主题分类项目文件 |
+| [联大最终版项目](Data/UNGA/un%28new_renamed%29.wcyengtopic) | 15 个主题，175 个段落进入主题模型，185 条段落情感记录 |
+| [情感结果复现](replication/README.md) | 离线复算 114 个主题、表 5 分类、图 2 各分图及表 6 核验的 Python 脚本 |
 | [Common_Topics_ZH.xlsx](Data/Comparative/Common_Topics/Common_Topics_ZH.xlsx) | 原始跨行为体共同主题比较汇总表 |
 | [Document_List.csv](Data/Document_List.csv) | 12份纳入研究的规范性文件清单 |
 | [Common_Topics_Bilingual.csv](Data/Comparative/Common_Topics/Common_Topics_Bilingual.csv) | 共同主题比较汇总表中的主题标签的中英对照及单元格位置 |
@@ -138,7 +150,15 @@ Questions about the research data may be submitted through [GitHub Issues](https
 | `.xlsx` | 原始表格研究数据 |
 | `.csv` | UTF-8 编码的补充数据表 |
 
-研究者可下载相关项目文件，并将其导入微词云平台查阅分析材料。**导入微词云原生项目文件需要开通该平台的付费会员。** CSV 格式的补充数据表可独立于微词云平台查阅。
+**读者可用 Python 3.8 或更高版本离线复算情感分析结果。** 在仓库首页选择 **Code → Download ZIP**，解压后在含有 `Data` 和 `replication` 的目录打开终端。Windows 运行以下命令。
+
+```powershell
+py -3 replication/reproduce_sentiment.py
+```
+
+macOS 或 Linux 运行 `python3 replication/reproduce_sentiment.py`。默认命令只使用 Python 标准库，在 `results/` 中生成五份 CSV。脚本逐行复算 114 个主题的加权情感值，与行为体分表和综合表分别核验，按表 5 汇总类别，并从归档项目核对主题与段落统计。添加 `--topics-only` 可仅使用 CSV 输入。安装 Matplotlib 后添加 `--plot`，可按公开数值绘制图 2 的九个分图。上述计算全程可离线运行，无需微词云账号或会员。在微词云平台内导入项目仍需付费会员。
+
+按论文展示精度，欧盟、美国、加拿大、联大和 UNESCO 的表 6 四项统计量均可核对一致。联大使用上表链接的 15 主题最终项目，原有的 18 主题文件留作版本对照。中国部分缺少逐段人工赋值记录。计算公式、输出字段和图 2 的数值差异见[复现说明](replication/README.md)。
 
 ### 数据语言及翻译说明
 
