@@ -194,21 +194,47 @@ def category_records(topics, categories):
 def load_project(folder, actor):
     if actor == "UNGA":
         path = folder / "un(new_renamed).wcyengtopic"
+    elif actor == "China":
+        path = folder.parent / "Data after theme renamed" / "中国（主题重命名）.wcytopic"
     else:
-        pattern = "*.wcytopic" if actor == "China" else "*.wcyengtopic"
+        pattern = "*.wcyengtopic"
         files = list(folder.rglob(pattern))
         if len(files) != 1:
             raise ValueError(f"{folder}: expected one {pattern} file, found {len(files)}")
         path, = files
-    # In these public exports, the header is followed by two successive JSON objects.
+    # The Chinese export stores the paragraph scores after the topic model.
     _, separator, body = path.read_text(encoding="utf-8-sig").partition("|")
     if not separator:
         raise ValueError(f"{path}: missing project header")
     decoder = json.JSONDecoder(parse_float=Decimal)
     body = body.lstrip()
     analysis, end = decoder.raw_decode(body)
-    model, _ = decoder.raw_decode(body[end:].lstrip())
+    body = body[end:].lstrip()
+    model, end = decoder.raw_decode(body)
+    if actor == "China":
+        analysis = decoder.decode(body[end:].lstrip())
     return analysis, model
+
+
+def chinese_paragraph_scores(analysis, keys):
+    lines = analysis["lines"]
+    raw = {row["key"]: number(row["s"], f"China, paragraph {row['key']}") for row in lines}
+    model_keys = set(keys)
+    if len(raw) != len(lines) or not model_keys.issubset(raw):
+        raise ValueError("China: paragraph scores must match the model keys uniquely")
+    corrections = read_csv(HERE / "china_reconstructed_scores.csv",
+                           ("paragraph_key", "archived_score", "reconstructed_score"))
+    seen = set()
+    for row in corrections:
+        key = row["paragraph_key"]
+        where = f"China, reconstructed score at {key}"
+        if key in seen or key not in model_keys or raw[key] != number(row["archived_score"], where):
+            raise ValueError(f"{where}: duplicate key or disagreement with the archived score")
+        raw[key] = number(row["reconstructed_score"], where)
+        seen.add(key)
+    if any(abs(raw[key]) > 50 for key in keys):
+        raise ValueError("China: paragraph score outside the scale [-50, 50]")
+    return [raw[key] / 50 for key in keys], seen
 
 
 def paragraph_scores(analysis, actor):
@@ -249,12 +275,14 @@ def project_records(data, topics):
             if min(lengths) < 0 or sum(lengths) == 0:
                 raise ValueError("China: invalid modelled paragraph lengths")
             total_length = sum(lengths)
+            model_scores, reconstructed_keys = chinese_paragraph_scores(analysis, keys)
         else:
             scores = paragraph_scores(analysis, actor)
             all_scores[actor] = scores
             indexes = [int(key) for key in keys]
             if min(indexes) < 0 or max(indexes) >= len(scores):
                 raise ValueError(f"{actor}: model refers to a missing paragraph")
+            model_scores = [scores[i] for i in indexes]
 
         group = [t for t in topics if t.actor == actor]
         for k, topic in enumerate(group):
@@ -262,29 +290,33 @@ def project_records(data, topics):
             where = f"{actor}, topic {k + 1}, source row {topic.source_row}"
             if not assigned or len(assigned) != topic.items:
                 raise ValueError(f"{where}: assigned paragraph count disagrees with the public table")
-            probability = mean = low = high = extrema_match = None
+            values = [model_scores[i] for i in assigned]
+            probability = bin_mean = assigned_mean = reconstructed_count = None
             if actor == "China":
                 probability = sum(n * row[k] for n, row in zip(lengths, theta)) / total_length
                 require_close(probability, topic.probability, f"{where}, length-weighted probability")
+                assigned_mean = sum(values) / len(values)
+                require_close(assigned_mean, topic.mean, f"{where}, assigned-paragraph mean")
+                reconstructed_count = sum(keys[i] in reconstructed_keys for i in assigned)
             else:
-                values = [scores[indexes[i]] for i in assigned]
                 # Each distinct two-decimal score contributes once to the topic mean.
                 # Rounding to the nearest cent here breaks exact ties toward the greater value.
                 bins = {(v * 100 + Decimal("0.5")).to_integral_value(rounding=ROUND_FLOOR) / 100
                         for v in values}
-                mean = (sum(bins) / len(bins)).quantize(CENT, rounding=ROUND_HALF_UP)
-                require_close(mean, topic.mean, f"{where}, score-bin mean")
-                low = min(values).quantize(CENT, rounding=ROUND_HALF_UP)
-                high = max(values).quantize(CENT, rounding=ROUND_HALF_UP)
-                extrema_match = int((low, high) == (topic.low, topic.high))
+                bin_mean = (sum(bins) / len(bins)).quantize(CENT, rounding=ROUND_HALF_UP)
+                require_close(bin_mean, topic.mean, f"{where}, score-bin mean")
+            low = min(values).quantize(CENT, rounding=ROUND_HALF_UP)
+            high = max(values).quantize(CENT, rounding=ROUND_HALF_UP)
             records.append(dict(
                 actor=actor, source_row=topic.source_row, topic_zh=topic.zh, model_topic=k + 1,
                 assigned_paragraphs=len(assigned), reported_item_count=topic.items,
-                project_score_bin_mean=mean, reported_mean=topic.mean,
+                project_score_bin_mean=bin_mean, reported_mean=topic.mean,
                 project_length_weighted_probability=probability, reported_probability=topic.probability,
                 project_negative_extreme=low, reported_negative_extreme=topic.low,
                 project_positive_extreme=high, reported_positive_extreme=topic.high,
-                extrema_match=extrema_match,
+                extrema_match=int((low, high) == (topic.low, topic.high)),
+                project_assigned_mean=assigned_mean,
+                reconstructed_paragraph_count=reconstructed_count,
             ))
     return records, all_scores
 
@@ -361,8 +393,8 @@ def main():
     print(f"Table 5: {len(categories)} mapped topics, {len(topics) - len(categories)} outside the listed categories.")
     if not args.topics_only:
         english = sum(r["project_score_bin_mean"] is not None for r in checks)
-        chinese = sum(r["project_length_weighted_probability"] is not None for r in checks)
-        print(f"Project inputs: {english} English topic means and {chinese} Chinese topic probabilities verified.")
+        chinese = sum(r["project_assigned_mean"] is not None for r in checks)
+        print(f"Project inputs: {english} English topic means and {chinese} Chinese topic means and probabilities verified.")
         print("Table 6: " + ", ".join(f"{r['actor']}={r['status']}" for r in tables["table6_paragraph_check.csv"]))
     print(f"Results: {args.out.resolve()}")
 

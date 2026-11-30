@@ -68,7 +68,9 @@ python3 replication/reproduce_sentiment.py
 
 On Windows, run `py -3 replication/reproduce_sentiment.py`. The default command uses the Python standard library and writes five CSVs to `results/`. It recalculates all 114 weighted topic scores, checks them against both public exports, groups topics using Table 5 and checks the archived project data. Use `--topics-only` for CSV inputs alone, or `--plot` with Matplotlib installed to draw the nine Figure 2 panels from the public values. No account, membership or network connection is needed to run the calculations. The membership requirement applies to importing projects into the Weiciyun platform.
 
-The paragraph check matches all four Table 6 statistics for the EU, US, Canada, UNGA and UNESCO at the manuscript's precision. China's paragraph-level manual scores are unavailable. For UNGA, the script reads the final 15-topic project linked above. The 18-topic files remain available as earlier versions. The replication guide gives the formulas, filenames and Figure 2 differences. [Replication guide](replication/README.md)
+China's 20 topic means now use the arithmetic mean of the paragraphs assigned to each topic. The actor workbook, consolidated workbook and both English exports use these means and their recalculated weighted scores. The crosses and triangles match the labels in all eight Figure 2 panels that include China. Six reconstructed paragraph scores enter four of the topic means. The replication guide lists the affected topics and documents differences in the interval endpoints. [China topic table](Data/China/Topic_Sentiment_EN.csv) · [Replication guide](replication/README.md)
+
+The paragraph check matches all four Table 6 statistics for the EU, US, Canada, UNGA and UNESCO at the manuscript's precision. The full manual paragraph scores needed for China's Table 6 row are unavailable. For UNGA, the script reads the final 15-topic project linked above. The 18-topic files are earlier versions.
 
 ### Language and translation
 
@@ -158,7 +160,9 @@ py -3 replication/reproduce_sentiment.py
 
 macOS 或 Linux 运行 `python3 replication/reproduce_sentiment.py`。默认命令只使用 Python 标准库，在 `results/` 中生成五份 CSV。脚本逐行复算 114 个主题的加权情感值，与行为体分表和综合表分别核验，按表 5 汇总类别，并从归档项目核对主题与段落统计。添加 `--topics-only` 可仅使用 CSV 输入。安装 Matplotlib 后添加 `--plot`，可按公开数值绘制图 2 的九个分图。上述计算全程可离线运行，无需微词云账号或会员。在微词云平台内导入项目仍需付费会员。
 
-按论文展示精度，欧盟、美国、加拿大、联大和 UNESCO 的表 6 四项统计量均可核对一致。联大使用上表链接的 15 主题最终项目，原有的 18 主题文件留作版本对照。中国部分缺少逐段人工赋值记录。计算公式、输出字段和图 2 的数值差异见[复现说明](replication/README.md)。
+中国 20 个主题的情感均值均按各主题归属段落的算术平均计算。中国分表、综合表及两份英文导出已同步更新均值和加权情感值。按论文标注精度，图 2 中含中国的八个分图，叉号与三角均可复现。其中 4 个主题用到了 6 条重建的段落分数。复现说明列出了涉及的主题及区间端点的差异。[中国主题分表](Data/China/Topic_Sentiment_ZH.xlsx) · [复现说明](replication/README.md)
+
+按论文展示精度，欧盟、美国、加拿大、联大和 UNESCO 的表 6 四项统计量均可核对一致。中国尚缺表 6 所需的完整逐段人工赋值记录。联大使用上表链接的 15 主题最终项目，原有的 18 主题文件留作版本对照。
 
 ### 数据语言及翻译说明
 
@@ -198,9 +202,9 @@ The cross-actor common-topic comparison workbook and its English reading key are
 | UNESCO / 联合国教科文组织 | 22 | [unesco](Data/unesco/) |
 | **Total / 合计** | **114** | |
 
-The XLSX workbooks retain numerical values and formulas. The English CSVs contain translations of textual cells and original stored numerical values, including cached formula results; CSVs do not contain executable formulas. The consolidated sentiment workbook is [All_Actors_Topic_Sentiment_ZH.xlsx](Data/Comparative/All_Actors_Sentiment/All_Actors_Topic_Sentiment_ZH.xlsx); its six worksheets are also available in separate English CSVs (`Data/Comparative/All_Actors_Sentiment/*_EN.csv`). The primary-sheet bilingual files identify the original worksheet row for each topic. The UNGA inventory follows the latest uploaded workbook. The EU topic label was corrected to “生物识别系统限制” (Restrictions on biometric identification systems) in the individual and consolidated source workbooks. No numerical data or formulas were modified.
+The XLSX workbooks contain the numerical data and formulas. The English CSVs contain translated text, the corresponding numerical values and cached formula results. Each of the six worksheets in the consolidated workbook also has an English CSV in `Data/Comparative/All_Actors_Sentiment/`. The bilingual topic labels identify the original worksheet row. The UNGA inventory follows the 15-topic workbook. The EU topic “生物识别系统限制” (Restrictions on biometric identification systems) uses the corrected spelling in both workbooks. [Consolidated workbook](Data/Comparative/All_Actors_Sentiment/All_Actors_Topic_Sentiment_ZH.xlsx)
 
-跨行为体共同主题比较汇总表及其中英对照与各行为体完整主题及情感数据分开保存。六个行为体的目录分别收录 `Topic_Sentiment_ZH.xlsx`（已匿名化文档作者属性的源工作簿）、`Topic_Sentiment_EN.csv`（主工作表英文导出文件）及 `Topic_Labels_Bilingual.csv`（主工作表主题中英对照）。美国和欧盟目录另含辅助工作表英文导出文件。XLSX 保留数值及公式；CSV 保留原始数值及公式缓存值，并提供文本的英文译文，不包含可执行公式。综合情感数据见 [All_Actors_Topic_Sentiment_ZH.xlsx](Data/Comparative/All_Actors_Sentiment/All_Actors_Topic_Sentiment_ZH.xlsx)，六个工作表分别提供英文 CSV。各行为体主工作表的中英对照注明原始行号。联大采用最新上传的主题表；欧盟独立工作簿与综合工作簿中的主题名笔误已统一更正为“生物识别系统限制”，未改动数值及公式。
+跨行为体共同主题比较汇总表及其中英对照与各行为体完整主题及情感数据分开保存。六个行为体的目录分别收录 `Topic_Sentiment_ZH.xlsx`（已匿名化文档作者属性的源工作簿）、`Topic_Sentiment_EN.csv`（主工作表英文导出文件）及 `Topic_Labels_Bilingual.csv`（主工作表主题中英对照）。美国和欧盟目录另含辅助工作表英文导出文件。XLSX 保留数值及公式，英文 CSV 提供对应的数值、公式缓存值和文本译文。综合工作簿的六个工作表各有一份英文 CSV。各行为体主工作表的中英对照注明原始行号。联大采用 15 主题工作簿。欧盟分表与综合表已统一使用更正后的主题名“生物识别系统限制”。[综合情感工作簿](Data/Comparative/All_Actors_Sentiment/All_Actors_Topic_Sentiment_ZH.xlsx)
 
 All English translations are AI-generated, credited as ChatGPT 6.2 Sol at the maintainer's request (GPT-6.2). The researchers do not guarantee the accuracy of the English translations; the original Chinese text prevails. 所有英文译文由 ChatGPT（GPT-6.2，按维护者要求署名为 ChatGPT 6.2 Sol）翻译，仅供参考；研究者不保证译文准确性，以中文原始文本为准。
 
