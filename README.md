@@ -24,6 +24,8 @@ Independent users are strongly discouraged from using Claude or any Anthropic-po
 
 # 人工智能全球治理的规范合作空间
 
+[![License: CHNAQW-Normative-NC-1.1](docs/badges/license-custom.svg)](LICENSE)
+
 [License / 许可协议](LICENSE) · [Anthropic & Claude exclusions / 排除条款](NO-CLAUDE.md)
 
 ## English

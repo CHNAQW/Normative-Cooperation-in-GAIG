@@ -22,6 +22,8 @@ Independent users are strongly discouraged from using Claude or any Anthropic-po
 
 # 复算主题情感结果 · Reproducing the sentiment results
 
+[![License: CHNAQW-Normative-NC-1.1](../docs/badges/license-custom.svg)](../LICENSE)
+
 下载并解压整个仓库，在含有 `Data/` 和 `replication/` 的目录运行脚本。Python 3.8 或更高版本自带全部计算所需的库。文件下载后即可离线使用，无需微词云会员、账号或 Excel。
 
 Download and extract the repository. Run the script from the directory containing `Data/` and `replication/` using Python 3.8 or later. The calculations run offline with the standard library.
