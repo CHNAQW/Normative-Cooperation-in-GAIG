@@ -5,7 +5,7 @@ type: dataset
 authors:
   - name: "Anonymous"
 url: "https://github.com/CHNAQW/Normative-Cooperation-in-GAIG"
-license: CC-BY-NC-4.0
+license-url: "https://github.com/CHNAQW/Normative-Cooperation-in-GAIG/blob/main/LICENSE"
 abstract: "Research data for a comparative automated text analysis of 12 AI governance normative documents from China, the United States, Canada, the European Union, the United Nations General Assembly and UNESCO. Data collection cutoff: April 2025. The associated manuscript has not yet been published."
 keywords:
   - global AI governance

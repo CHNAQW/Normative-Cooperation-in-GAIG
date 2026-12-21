@@ -2,7 +2,7 @@
 
 # 人工智能全球治理的规范合作空间
 
-[![License: CC BY-NC 4.0](https://i.creativecommons.org/l/by-nc/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc/4.0/)
+[License / 许可协议](LICENSE) · [Anthropic & Claude exclusions / 排除条款](NO-CLAUDE.md)
 
 ## English
 
@@ -44,7 +44,7 @@ See [Document_List.csv](Data/Document_List.csv) for document titles, dates and o
 | [Document_List.csv](Data/Document_List.csv) | Inventory of 12 sampled normative documents |
 | [Common_Topics_Bilingual.csv](Data/Comparative/Common_Topics/Common_Topics_Bilingual.csv) | English reading key for the common-topic comparison workbook, with source cell references |
 | [CITATION.cff](CITATION.cff) | Machine-readable dataset citation metadata |
-| [LICENSE](LICENSE) | Creative Commons Attribution–NonCommercial 4.0 International legal text |
+| [LICENSE](LICENSE) | CHNAQW Attribution and Noncommercial License v1.1 |
 | [ADDITIONAL_PERMISSIONS.md](ADDITIONAL_PERMISSIONS.md) | Additional permissions for academic use |
 
 ### File formats and reproducibility
@@ -90,9 +90,11 @@ Please also cite the associated article once it is formally published.
 
 ### License
 
-Research data and materials that the Licensor has the authority to license are licensed under the [Creative Commons Attribution–NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
+The [CHNAQW Attribution and Noncommercial License v1.1](LICENSE) covers research data and materials the rights holder can license. Noncommercial copying, modification and sharing require attribution and an indication of changes.
 
-As additional permissions, graduate students may use the data in academic conference or forum presentations, and authors may use the data in academic publications for which they receive remuneration, including where those uses would otherwise be considered commercial. Attribution remains required. See [ADDITIONAL_PERMISSIONS.md](ADDITIONAL_PERMISSIONS.md) for details. Third-party source documents remain subject to their own rights and terms.
+**[Anthropic and Claude exclusions](./NO-CLAUDE.md)** apply to every grant. Anthropic and other excluded parties receive no license. No user may use the work for training involving covered models or in ways that confer a material benefit on a covered entity or model, including in third-party and offline deployments.
+
+As additional permissions, graduate students may use the data in academic conference or forum presentations, and authors may use the data in academic publications for which they receive remuneration, including where those uses would otherwise be considered commercial. Attribution and the exclusions still apply. See [ADDITIONAL_PERMISSIONS.md](ADDITIONAL_PERMISSIONS.md) for details. Third-party source documents remain subject to their own rights and terms.
 
 Questions about the research data may be submitted through [GitHub Issues](https://github.com/CHNAQW/Normative-Cooperation-in-GAIG/issues).
 
@@ -136,7 +138,7 @@ Questions about the research data may be submitted through [GitHub Issues](https
 | [Document_List.csv](Data/Document_List.csv) | 12份纳入研究的规范性文件清单 |
 | [Common_Topics_Bilingual.csv](Data/Comparative/Common_Topics/Common_Topics_Bilingual.csv) | 共同主题比较汇总表中的主题标签的中英对照及单元格位置 |
 | [CITATION.cff](CITATION.cff) | 机器可读的数据集引用元数据 |
-| [LICENSE](LICENSE) | 知识共享署名—非商业性使用4.0国际许可协议法律文本 |
+| [LICENSE](LICENSE) | CHNAQW 署名非商业许可协议第 1.1 版 |
 | [ADDITIONAL_PERMISSIONS.md](ADDITIONAL_PERMISSIONS.md) | 学术用途的额外授权条款 |
 
 ### 文件格式与研究复现
@@ -182,9 +184,11 @@ macOS 或 Linux 运行 `python3 replication/reproduce_sentiment.py`。默认命�
 
 ### 许可协议
 
-本仓库中许可人有权授权的研究数据及相关材料采用[知识共享署名—非商业性使用4.0国际许可协议（CC BY-NC 4.0）](https://creativecommons.org/licenses/by-nc/4.0/)授权使用。
+本仓库中许可人有权授权的研究数据及相关材料适用 [CHNAQW 署名非商业许可协议第 1.1 版](LICENSE)。非商业复制、修改和传播须署名并说明修改情况。
 
-研究生因参加学术会议、学术论坛等进行的报告或展示，以及使用者在可获得稿酬或其他出版报酬的学术成果中使用本数据，不受“非商业性使用”条款限制。上述使用仍须履行署名义务。具体内容见 [ADDITIONAL_PERMISSIONS.md](ADDITIONAL_PERMISSIONS.md)。第三方规范性文件适用其各自的权利及使用条款。
+**[Anthropic 与 Claude 排除条款](./NO-CLAUDE.md)**适用于全部授权。Anthropic 等排除主体不获许可。任何人均不得将本作品用于涉及受限模型的训练，或以使受益主体或受限模型获得实际收益的方式使用本作品。第三方部署与离线部署同样适用。
+
+研究生因参加学术会议、学术论坛等进行的报告或展示，以及使用者在可获得稿酬或其他出版报酬的学术成果中使用本数据，不受“非商业性使用”条款限制。上述使用仍须遵守排除条款并履行署名义务。具体内容见 [ADDITIONAL_PERMISSIONS.md](ADDITIONAL_PERMISSIONS.md)。第三方规范性文件适用其各自的权利及使用条款。
 
 有关研究数据的问题，可通过本仓库的 [GitHub Issues](https://github.com/CHNAQW/Normative-Cooperation-in-GAIG/issues) 功能提出。
 
